@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        border-bottom: 1px solid black;
+    }
+
+    .left {
+        display: flex;
+        gap: 10px;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    .title {
+        display: flex;
+        gap: 150px;
+    }
+
+    .card {
+        width: 500px;
+        height: 300px;
+        background-color: lightblue;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    button {
+        width: 350px;
+        height: 35px;
+        border-radius: 5px;
+        background-color: steelblue;
+        border: none;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+</style>
+
+<body>
+    <div class="container">
+        <h1>Healthy Care</h1>
+        <div class="card">
+            <div class="title" style="display: flex; gap: 140px; margin-left: 20px; font-weight: bold;">
+    <p>Height:</p>
+    <p>Weight:</p>
+</div>
+            <div class="inputs">
+                <input type="number" id="height" placeholder="h/m">
+                <input type="number" id="weight" placeholder="w/kg">
+            </div>
+            <button id="btn">Get Result</button>
+        </div>
+        <p id="result"></p>
+    </div>
+
+</body>
+<script>
+    const resultBox = document.querySelector("#result");
+    function showResult() {
+        const height = document.querySelector("#height").value;
+        const weight = document.querySelector("#weight").value;
+
+        const bmi = weight / ((height / 100) ** 2);
+
+        let text = "";
+
+        if (bmi < 18) {
+            text = "Let’s build some strength! More protein and lifting would suit you so well";
+        } else if (bmi < 25) {
+            text = "You'd look stunning with a bit more muscle definition. Keep fueling that body!"
+        } else {
+            text = "Focus on building muscle and eating clean — you’ll feel so much tighter and stronger."
+        }
+
+        const p = document.createElement("p");
+        p.textContent = text;
+
+        resultBox.innerHTML = "";
+        resultBox.appendChild(p)
+    }
+
+    document.querySelector("#btn").addEventListener("click", showResult);
+
+</script>
+
+</html>
